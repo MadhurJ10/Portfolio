@@ -1,76 +1,91 @@
-import React from "react";
-import eduWireLogo from "../assets/Edu-wire-log.png";
-import eduWireWhite from "../assets/eduwire-white-logo.png"
-import favicon from "../assets/favicon.png"
-import sheryiansLogo from "../assets/companyLogo.webp";
+import React, { useState } from 'react'
+import { motion, AnimatePresence } from 'motion/react'
+import { FiChevronDown } from 'react-icons/fi'
+import eduWireLogo from '../assets/Edu-wire-log.png'
+import sheryiansLogo from '../assets/companyLogo.webp'
 
+const experiences = [
+  {
+    company: 'Edu-Wire',
+    role: 'Full Stack Developer Intern',
+    period: 'Feb 2026 – Apr 2026',
+    location: 'Remote',
+    logo: eduWireLogo,
+    description:
+      'Built and maintained full-stack features for an EdTech platform using React, Node.js, and MongoDB. Worked on student dashboards, content management systems, and API integrations.',
+  },
+  {
+    company: 'Sheryians Pvt. Ltd.',
+    role: 'Full Stack Developer Intern',
+    period: 'Sept 2025 – Dec 2025',
+    location: 'Bhopal, Madhya Pradesh, India',
+    logo: sheryiansLogo,
+    description:
+      'Developed and deployed production-ready web applications. Collaborated on scalable REST APIs and improved existing codebases for an ed-tech product.',
+  },
+]
 
-const Experience = () => {
+const ExpItem = ({ exp }) => {
+  const [open, setOpen] = useState(false)
   return (
-    <section className="bg-black text-white mt-16">
-      <h2 className="text-3xl font-bold mb-12 tracking-tight">
-        Experience
-      </h2>
-
-      {/* Experience Item */}
-      <div className="group flex items-start justify-between border-b border-white/10 pb-8 transition-all hover:border-white/30">
-        <div className="flex items-start gap-5">
-          {/* Logo */}
-          <div className="w-14 h-14 rounded-full bg-white/5 flex items-center justify-center ring-1 ring-white/10 group-hover:ring-white/30 transition">
-            <img
-              src={eduWireLogo}
-              alt="Edu-Wire Logo"
-              className="w-9 h-9 object-contain"
-            />
+    <div className="exp-item" onClick={() => setOpen(o => !o)}>
+      <div className="exp-header">
+        <div className="exp-left">
+          <div className="exp-logo">
+            <img src={exp.logo} alt={exp.company} />
           </div>
-
-          {/* Content */}
           <div>
-            <h3 className="text-lg font-semibold">
-              Edu-Wire
-            </h3>
-            <p className="text-sm text-gray-400 mt-1">
-              Full Stack Developer Intern
-            </p>
+            <p className="exp-company">{exp.company}</p>
+            <p className="exp-role">{exp.role}</p>
           </div>
         </div>
 
-        {/* Date */}
-        <p className="text-sm text-gray-500 tracking-wide">
-          FEB 2026 — APRIL 2026
-        </p>
-      </div>
-
-      {/* Experience Item */}
-      <div className="group flex items-start justify-between border-b border-white/10 pb-8 mt-10 transition-all hover:border-white/30">
-        <div className="flex items-start gap-5">
-          {/* Logo */}
-          <div className="w-14 h-14 rounded-full bg-white/5 flex items-center justify-center ring-1 ring-white/10 group-hover:ring-white/30 transition">
-            <img
-              src={sheryiansLogo}
-              alt="Sheryians Logo"
-              className="w-9 h-9 object-contain"
-            />
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+          <div className="exp-right">
+            <p className="exp-period">{exp.period}</p>
+            <p className="exp-location">{exp.location}</p>
           </div>
-
-          {/* Content */}
-          <div>
-            <h3 className="text-lg font-semibold">
-              Sheryians Pvt. Ltd.
-            </h3>
-            <p className="text-sm text-gray-400 mt-1">
-              Full Stack Developer Intern
-            </p>
-          </div>
+          <motion.div
+            className="exp-chevron"
+            animate={{ rotate: open ? 180 : 0 }}
+            transition={{ duration: 0.22 }}
+          >
+            <FiChevronDown size={17} />
+          </motion.div>
         </div>
-
-        {/* Date */}
-        <p className="text-sm text-gray-500 tracking-wide">
-          SEPT 2025 — DEC 2025
-        </p>
       </div>
-    </section>
-  );
-};
 
-export default Experience;
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.22, ease: 'easeInOut' }}
+            style={{ overflow: 'hidden' }}
+          >
+            <p className="exp-desc">{exp.description}</p>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  )
+}
+
+const Experience = () => (
+  <motion.div
+    className="card"
+    initial={{ opacity: 0, y: 16 }}
+    animate={{ opacity: 1, y: 0 }}
+    transition={{ duration: 0.5, ease: 'easeOut', delay: 0.15 }}
+  >
+    <div className="card-body">
+      <h2 className="card-title">Experience</h2>
+      <div className="exp-list">
+        {experiences.map(exp => <ExpItem key={exp.company} exp={exp} />)}
+      </div>
+    </div>
+  </motion.div>
+)
+
+export default Experience
