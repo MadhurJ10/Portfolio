@@ -1,6 +1,7 @@
 import React from "react";
-import { FaGithub, FaMedium, FaThreads ,FaXTwitter } from "react-icons/fa6";
-import { SiLeetcode, SiLinkedin } from "react-icons/si";
+import { FaGithub, FaMedium, FaThreads ,FaXTwitter, FaLinkedinIn } from "react-icons/fa6";
+import { SiLeetcode } from "react-icons/si";
+
 
 
 
@@ -37,8 +38,9 @@ const Footer = () => {
           rel="noopener noreferrer"
           className="flex items-center gap-2 border border-gray-600 px-4 py-2 rounded-md hover:bg-gray-800 transition"
         >
-          <SiLinkedin /> LinkedIn
+          <FaLinkedinIn /> LinkedIn
         </a>
+
         <a
           href="https://x.com/0xmadhur"
           target="_blank"
@@ -65,11 +67,12 @@ const Footer = () => {
       <p>
         Feel free to drop me an{" "}
         <a
-          href="madhurbhawsar7@gmail.com"
+          href="mailto:madhurbhawsar7@gmail.com"
           className="text-blue-400 hover:underline"
         >
           email
-        </a>{" "}
+        </a>
+{" "}
         or connect with me on{" "}
         <a
           href="https://www.linkedin.com/in/madhur-bhawsar-aa71a8290/"
