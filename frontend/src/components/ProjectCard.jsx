@@ -1,82 +1,61 @@
-import React from 'react';
-import { PiGithubLogoBold } from "react-icons/pi";
-import { FaExternalLinkAlt } from "react-icons/fa";
+import React from "react";
+import { motion } from "framer-motion";
+import { FaGithub, FaGlobe } from "react-icons/fa6";
 
-const ProjectCard = ({
-  title,
-  status,
-  description,
-  techStack = [],
-  image,
-  liveLink,
-  githubLink,
-}) => {
+
+export const ProjectCard = ({ title, description, technologies, links, image, dates }) => {
   return (
-    <div className="bg-[#0A0A0A] w-[20rem] px-6 py-6 border border-[#363636] relative rounded-lg overflow-hidden">
-      {/* Decorative Corners */}
-      <div className="absolute top-0 left-0 w-6 h-6 border-t-2 border-l-2 border-white"></div>
-      <div className="absolute top-0 right-0 w-6 h-6 border-t-2 border-r-2 border-white"></div>
-      <div className="absolute bottom-0 left-0 w-6 h-6 border-b-2 border-l-2 border-white"></div>
-      <div className="absolute bottom-0 right-0 w-6 h-6 border-b-2 border-r-2 border-white"></div>
-
-      {/* Thumbnail */}
-      <img
-        src={image}
-        alt={`${title} thumbnail`}
-        className="h-36 w-full object-cover rounded-md"
-      />
-
-      {/* Content */}
-      <div className="flex flex-col mt-6 gap-3">
-        {/* Title + Badge */}
-        <div className="flex justify-between items-center">
-          <strong className="text-white text-lg">{title}</strong>
-          {status && (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.5 }}
+      className="group flex flex-col overflow-hidden rounded-2xl border border-black/10 bg-white transition-all hover:scale-[1.02] hover:shadow-lg dark:border-white/10 dark:bg-neutral-900"
+    >
+      <div className="relative h-48 w-full overflow-hidden">
+        <img
+          src={image}
+          alt={title}
+          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+        />
+      </div>
+      <div className="flex flex-col p-4">
+        <div className="flex items-center justify-between">
+          <h3 className="text-xl font-bold">{title}</h3>
+          <span className="text-sm text-neutral-500">{dates}</span>
+        </div>
+        <p className="mt-2 text-sm text-neutral-600 line-clamp-3 dark:text-neutral-400">
+          {description}
+        </p>
+        <div className="mt-4 flex flex-wrap gap-2">
+          {technologies.map((tech) => (
             <span
-              className={`text-xs px-3 py-0.5 rounded-full font-medium ${status === "Building" ? "bg-yellow-400 text-black" : "bg-green-500 text-black"
-                }`}
+              key={tech}
+              className="rounded-md bg-neutral-100 px-2 py-1 text-xs font-medium text-neutral-600 dark:bg-neutral-800 dark:text-neutral-300"
             >
-              {status}
+              {tech}
             </span>
-          )}
-
+          ))}
         </div>
-
-        {/* Description */}
-        <p className="text-gray-400 text-sm leading-relaxed">{description}</p>
-
-        {/* Tech stack row */}
-        <div className="flex flex-wrap gap-2 mt-2">
-          {techStack.map((tech, index) => {
-            const TechIcon = tech.icon;
-            return (
-              <span
-                key={index}
-                className="flex items-center gap-2 bg-[#1c1c1c] border border-[#2f2f2f] text-gray-300 text-xs px-2 py-1 rounded-md"
-              >
-                {TechIcon && <TechIcon className={`${tech.color} text-base`} />}
-                {tech.name}
-              </span>
-            );
-          })}
-        </div>
-
-        {/* Footer Icons */}
-        <div className="flex justify-end gap-4 mt-3 text-gray-400">
-          {liveLink && (
-            <a href={liveLink} target="_blank" rel="noreferrer">
-              <FaExternalLinkAlt className="text-[1.2rem] hover:text-white cursor-pointer" />
+        <div className="mt-6 flex gap-3">
+          {links.map((link) => (
+            <a
+              key={link.type}
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1 text-sm font-medium text-neutral-900 hover:underline dark:text-white"
+            >
+              {link.icon === "Github" ? (
+                <FaGithub size={16} />
+              ) : (
+                <FaGlobe size={16} />
+              )}
+              {link.type}
             </a>
-          )}
-          {githubLink && (
-            <a href={githubLink} target="_blank" rel="noreferrer">
-              <PiGithubLogoBold className="text-[1.2rem] hover:text-white cursor-pointer" />
-            </a>
-          )}
+          ))}
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 };
-
-export default ProjectCard;

@@ -1,1 +1,25 @@
 @import "tailwindcss";
+@import "@fontsource/manrope";
+
+body {
+  font-family: 'Manrope', sans-serif;
+  background-color: #ffffff;
+  color: #000000;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 0%;
+    --muted: 0 0% 45%;
+    --muted-foreground: 0 0% 45%;
+    --border: 0 0% 90%;
+  }
+}
+
+.dot-grid {
+  background-image: radial-gradient(#e5e7eb 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
