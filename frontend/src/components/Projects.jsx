@@ -18,8 +18,8 @@ const projects = [
     description:
       'An AI-powered tool that lets users query and visualize oceanographic (ARGO NetCDF) and agricultural datasets using natural language, GenAI, and interactive dashboards.',
     image: floatchat,
-    liveLink: 'https://privacy-guard-rho.vercel.app/',
-    githubLink: 'https://github.com/MadhurJ10/Privacy-Guard',
+    liveLink: 'https://floatchat-amber.vercel.app/',
+    githubLink: 'https://github.com/MadhurJ10/Floatchat',
     techIcons: [
       { icon: FaReact,       color: '#22d3ee' },
       { icon: FaNodeJs,      color: '#16a34a' },

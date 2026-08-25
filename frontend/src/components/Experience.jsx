@@ -9,10 +9,10 @@ const experiences = [
     company: 'Edu-Wire',
     role: 'Full Stack Developer Intern',
     period: 'Feb 2026 – Apr 2026',
-    location: 'Remote',
+    location: 'Bhopal, Madhya Pradesh, India',
     logo: eduWireLogo,
     description:
-      'Built and maintained full-stack features for an EdTech platform using React, Node.js, and MongoDB. Worked on student dashboards, content management systems, and API integrations.',
+      'Architected a multi-tenant Real Estate ERP from scratch with org-level tenancy, data isolation, and 25+ modules. Designed a dynamic module-wise RBAC system, built RESTful APIs with Node.js & Express, integrated Redis caching, and deployed via Docker + CI/CD on AWS EC2.',
   },
   {
     company: 'Sheryians Pvt. Ltd.',
@@ -21,7 +21,7 @@ const experiences = [
     location: 'Bhopal, Madhya Pradesh, India',
     logo: sheryiansLogo,
     description:
-      'Developed and deployed production-ready web applications. Collaborated on scalable REST APIs and improved existing codebases for an ed-tech product.',
+      'Engineered scalable backend services with Node.js, Express, and MongoDB — refactored JWT authentication and middleware, securing 20+ endpoints. Built AI-driven workflows with LangChain to automate test generation, cutting manual content creation time by 50%. Designed an async Redis event queue to decouple email notifications from the main thread and eliminate blocking under high traffic.',
   },
 ]
 
