@@ -9,7 +9,7 @@ const About = () => {
             <div className='sm:w-[32rem]'>
                 <h1 className='text-3xl font-bold mb-4'>About.</h1>
                 <p className='text-[#8A8A8C] leading-relaxed'>
-                    Hey, I’m <span className="font-semibold">Madhur Bhawsar</span>, a full-stack developer currently in my 3rd year of 
+                    Hey, I’m <span className="font-semibold">Madhur Bhawsar</span>, a full-stack developer currently in my 4th year of 
                     B.Tech in Computer Science & Engineering (IoT specialization). I build modern web applications with 
                     <span className="font-medium"> React, Node.js, Express, MongoDB, and PostgreSQL</span>, focusing on creating secure, 
                     scalable, and user-friendly solutions. Besides development, I’m skilled in APIs, authentication systems, and 

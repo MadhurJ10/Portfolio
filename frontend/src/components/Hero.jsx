@@ -43,7 +43,7 @@ const Hero = () => (
       <p className="hero-tagline">Engineer&nbsp;•&nbsp;Developer&nbsp;•&nbsp;Builder</p>
 
       <p className="hero-bio">
-        Hey, I'm <strong>Madhur Bhawsar</strong>. A full-stack developer in my 3rd year
+        Hey, I'm <strong>Madhur Bhawsar</strong>. A full-stack developer in my 4th year
         of B.Tech&nbsp;CSE&nbsp;(IoT), building modern web apps with React, Node.js,
         Express, MongoDB, and PostgreSQL — focused on{' '}
         <span style={{ fontWeight: 600 }}>shipping real results</span>.
